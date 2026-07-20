@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DesignVerse — Websites, Built Like Worlds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1B1B29;
+    --panel: #24243A;
+    --panel-2: #2C2C46;
+    --ink: #F2EFE9;
+    --ink-dim: #B9B6C9;
+    --gold: #E8B84B;
+    --violet: #9C8CF0;
+    --teal: #4FBFA8;
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  a{ color: inherit; }
+
+  ::selection{ background: var(--gold); color: var(--bg); }
+
+  a:focus-visible,
+  button:focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  .wrap{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: fixed;
+    top:0; left:0; right:0;
+    z-index: 50;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    padding: 22px 28px;
+    mix-blend-mode: difference;
+  }
+  .nav-mark{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: 0.01em;
+  }
+  .nav-mark span{ color: var(--gold); mix-blend-mode: normal; }
+  nav .nav-cta{
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    padding: 8px 14px;
+    border-radius: 999px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    min-height: 100svh;
+    display:flex;
+    flex-direction: column;
+    justify-content:center;
+    padding: 120px 28px 80px;
+    overflow: hidden;
+  }
+  #sky{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    opacity: 0.85;
+  }
+  .hero-inner{ position:relative; z-index:2; max-width: 980px; margin:0 auto; width:100%; }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 22px;
+    display:flex;
+    align-items:center;
+    gap: 10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width: 22px; height:1px;
+    background: var(--teal);
+  }
+  h1{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.4rem, 6.2vw, 4.6rem);
+    line-height: 1.04;
+    max-width: 15ch;
+  }
+  h1 em{
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold);
+  }
+  .hero-sub{
+    margin-top: 26px;
+    max-width: 46ch;
+    color: var(--ink-dim);
+    font-size: 1.08rem;
+  }
+  .hero-actions{
+    margin-top: 42px;
+    display:flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .btn{
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    text-decoration:none;
+    padding: 14px 22px;
+    border-radius: 8px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary{ background: var(--gold); color: #1B1B29; font-weight: 500; }
+  .btn-primary:hover{ transform: translateY(-2px); }
+  .btn-ghost{ border: 1px solid var(--panel-2); color: var(--ink); }
+  .btn-ghost:hover{ border-color: var(--violet); transform: translateY(-2px); }
+
+  /* ---------- VERSE SECTIONS ---------- */
+  .verse{
+    padding: 110px 0 40px;
+    border-top: 1px solid var(--panel-2);
+  }
+  .verse-label{
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--violet);
+    letter-spacing: 0.1em;
+    margin-bottom: 18px;
+  }
+  .verse h2{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    max-width: 20ch;
+    margin-bottom: 50px;
+  }
+
+  /* Verse I — services as stanza lines */
+  .stanza{
+    display:flex;
+    flex-direction: column;
+  }
+  .line-item{
+    display:grid;
+    grid-template-columns: 90px 1fr;
+    gap: 24px;
+    padding: 28px 0;
+    border-top: 1px solid var(--panel-2);
+    align-items: baseline;
+  }
+  .line-item:last-child{ border-bottom: 1px solid var(--panel-2); }
+  .line-num{
+    font-family: var(--mono);
+    color: var(--ink-dim);
+    font-size: 0.85rem;
+  }
+  .line-item h3{
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+  }
+  .line-item p{ color: var(--ink-dim); max-width: 60ch; font-size: 0.98rem; }
+
+  /* Verse II — process, as prose-led steps */
+  .process{
+    display:grid;
+    gap: 34px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .step{
+    background: var(--panel);
+    border-radius: 14px;
+    padding: 30px 26px;
+    border: 1px solid var(--panel-2);
+  }
+  .step .glyph{
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold);
+    font-size: 1.6rem;
+    display:block;
+    margin-bottom: 18px;
+  }
+  .step h3{
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+  }
+  .step p{ color: var(--ink-dim); font-size: 0.94rem; }
+
+  /* Verse III — what's included */
+  .grid-feat{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--panel-2);
+    border: 1px solid var(--panel-2);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .feat{
+    background: var(--bg);
+    padding: 28px;
+  }
+  .feat h4{
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--teal);
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  .feat p{ color: var(--ink-dim); font-size: 0.95rem; }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    padding: 120px 0 100px;
+    border-top: 1px solid var(--panel-2);
+    text-align: center;
+  }
+  .contact .verse-label{ justify-content:center; display:flex; }
+  .contact h2{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    max-width: 18ch;
+    margin: 0 auto 20px;
+  }
+  .contact p.lead{
+    color: var(--ink-dim);
+    max-width: 46ch;
+    margin: 0 auto 46px;
+  }
+  .contact-cards{
+    display:flex;
+    justify-content:center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .ccard{
+    background: var(--panel);
+    border: 1px solid var(--panel-2);
+    border-radius: 16px;
+    padding: 34px 30px;
+    width: 280px;
+    text-decoration:none;
+    color: var(--ink);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    text-align:left;
+  }
+  .ccard:hover{ transform: translateY(-4px); border-color: var(--violet); }
+  .ccard .tag{
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ccard .value{
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    margin-top: 12px;
+    word-break: break-word;
+  }
+  .ccard .hint{
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: var(--ink-dim);
+  }
+
+  footer{
+    padding: 40px 28px 60px;
+    text-align:center;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-dim);
+  }
+
+  @media (max-width: 720px){
+    .process{ grid-template-columns: 1fr; }
+    .grid-feat{ grid-template-columns: 1fr; }
+    .line-item{ grid-template-columns: 50px 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-mark">Design<span>Verse</span></div>
+  <a class="nav-cta" href="#contact">Start a project</a>
+</nav>
+
+<header class="hero">
+  <canvas id="sky"></canvas>
+  <div class="hero-inner">
+    <div class="eyebrow">Websites, designed and built</div>
+    <h1>Every website is a small <em>universe.</em><br>I build yours from scratch.</h1>
+    <p class="hero-sub">DesignVerse is a one-person studio. I design and build websites for small businesses and independent brands — then hand you something that actually feels like it's yours.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:vivaank.1021@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="https://instagram.com/Vivaan.2110" target="_blank" rel="noopener">DM on Instagram</a>
+    </div>
+  </div>
+</header>
+
+<section class="verse wrap">
+  <div class="verse-label">Verse I — What I build</div>
+  <h2>Not templates. Not page builders. A site made for your business.</h2>
+  <div class="stanza">
+    <div class="line-item">
+      <div class="line-num">01</div>
+      <div>
+        <h3>Business & portfolio sites</h3>
+        <p>Clean, fast pages that explain what you do and make it easy for people to reach you.</p>
+      </div>
+    </div>
+    <div class="line-item">
+      <div class="line-num">02</div>
+      <div>
+        <h3>Landing pages</h3>
+        <p>Focused, single-page sites built around one goal — a launch, a signup, a booking.</p>
+      </div>
+    </div>
+    <div class="line-item">
+      <div class="line-num">03</div>
+      <div>
+        <h3>Redesigns</h3>
+        <p>Already have a site but it feels dated or slow? I'll rebuild it around what your business needs now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="verse wrap">
+  <div class="verse-label">Verse II — How it works</div>
+  <h2>Three steps, start to launch.</h2>
+  <div class="process">
+    <div class="step">
+      <span class="glyph">First.</span>
+      <h3>We talk</h3>
+      <p>You tell me about your business and what the site needs to do. I send over a plan and a price.</p>
+    </div>
+    <div class="step">
+      <span class="glyph">Then.</span>
+      <h3>I design & build</h3>
+      <p>You'll see drafts along the way, not just a final reveal. Changes are easy at this stage.</p>
+    </div>
+    <div class="step">
+      <span class="glyph">Finally.</span>
+      <h3>You launch</h3>
+      <p>The site goes live on your domain, and I walk you through anything you'll need to manage yourself.</p>
+    </div>
+  </div>
+</section>
+
+<section class="verse wrap">
+  <div class="verse-label">Verse III — What's included</div>
+  <h2>What you get with every project.</h2>
+  <div class="grid-feat">
+    <div class="feat">
+      <h4>Custom design</h4>
+      <p>Built around your brand — not a recycled theme.</p>
+    </div>
+    <div class="feat">
+      <h4>Mobile-first</h4>
+      <p>Looks and works right on any screen, phone included.</p>
+    </div>
+    <div class="feat">
+      <h4>Fast load times</h4>
+      <p>No bloated builders — lean code that loads quickly.</p>
+    </div>
+    <div class="feat">
+      <h4>Direct communication</h4>
+      <p>You work with me directly, start to finish — no account managers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact wrap" id="contact">
+  <div class="verse-label">Verse IV — Get in touch</div>
+  <h2>Have a project in mind?</h2>
+  <p class="lead">Send me a few details about your business and what you're looking for — I usually reply within a day or two.</p>
+  <div class="contact-cards">
+    <a class="ccard" href="mailto:vivaank.1021@gmail.com">
+      <div class="tag">Email</div>
+      <div class="value">vivaank.1021@gmail.com</div>
+      <div class="hint">Best for project details and briefs →</div>
+    </a>
+    <a class="ccard" href="https://instagram.com/Vivaan.2110" target="_blank" rel="noopener">
+      <div class="tag">Instagram</div>
+      <div class="value">@Vivaan.2110</div>
+      <div class="hint">DM me for a quicker first hello →</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  DesignVerse — websites, built like worlds.
+</footer>
+
+<script>
+  // Constellation canvas — quiet ambient motion behind the hero
+  const canvas = document.getElementById('sky');
+  const ctx = canvas.getContext('2d');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, points;
+
+  function sizeCanvas(){
+    w = canvas.width = canvas.offsetWidth * devicePixelRatio;
+    h = canvas.height = canvas.offsetHeight * devicePixelRatio;
+  }
+
+  function makePoints(){
+    const count = Math.round((canvas.offsetWidth * canvas.offsetHeight) / 18000);
+    points = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.15 * devicePixelRatio,
+      vy: (Math.random() - 0.5) * 0.15 * devicePixelRatio,
+      r: Math.random() * 1.4 + 0.6
+    }));
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, w, h);
+    const maxDist = 140 * devicePixelRatio;
+
+    for(let i = 0; i < points.length; i++){
+      const p = points[i];
+      if(!reduceMotion){
+        p.x += p.vx; p.y += p.vy;
+        if(p.x < 0 || p.x > w) p.vx *= -1;
+        if(p.y < 0 || p.y > h) p.vy *= -1;
+      }
+      for(let j = i + 1; j < points.length; j++){
+        const q = points[j];
+        const dx = p.x - q.x, dy = p.y - q.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if(dist < maxDist){
+          ctx.strokeStyle = `rgba(156, 140, 240, ${0.12 * (1 - dist / maxDist)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.stroke();
+        }
+      }
+    }
+    for(const p of points){
+      ctx.fillStyle = 'rgba(232, 184, 75, 0.75)';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if(!reduceMotion) requestAnimationFrame(draw);
+  }
+
+  function init(){
+    sizeCanvas();
+    makePoints();
+    draw();
+  }
+
+  window.addEventListener('resize', () => { sizeCanvas(); makePoints(); if(reduceMotion) draw(); });
+  init();
+</script>
+
+</body>
+</html>
